@@ -32,8 +32,8 @@ export function RunPanel({
   const [resumeText, setResumeText] = useState("");
   const [isDragging, setIsDragging] = useState(false);
 
-  const [jobRole, setJobRole] = useState("Full Stack Developer");
-  const [location, setLocation] = useState("Mumbai");
+  const [jobRole, setJobRole] = useState("");
+  const [location, setLocation] = useState("");
   const [experienceLevel, setExperienceLevel] = useState("Fresher");
   const [workArrangement, setWorkArrangement] = useState("Any");
 

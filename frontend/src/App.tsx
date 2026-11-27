@@ -60,18 +60,9 @@ export default function App() {
     let cancelled = false;
     async function loadInitial() {
       try {
-        const [healthRes, reportRes] = await Promise.all([
-          fetch("/api/health"),
-          fetch("/api/report/latest"),
-        ]);
+        const healthRes = await fetch("/api/health");
         if (!cancelled && healthRes.ok) {
           setHealth(await healthRes.json());
-        }
-        if (!cancelled && reportRes.ok) {
-          const payload = await reportRes.json();
-          if (payload.exists && payload.report) {
-            setReport(payload.report);
-          }
         }
       } catch {
         // Backend may still be starting
@@ -84,6 +75,20 @@ export default function App() {
       cancelled = true;
     };
   }, []);
+
+  const handleLoadSavedReport = async () => {
+    try {
+      const res = await fetch("/api/report/latest");
+      if (!res.ok) return;
+      const payload = await res.json();
+      if (payload.exists && payload.report) {
+        setReport(payload.report);
+        setActiveTab("overview");
+      }
+    } catch {
+      // ignore
+    }
+  };
 
   // Poll active background CrewAI job
   useEffect(() => {
@@ -262,13 +267,70 @@ export default function App() {
                 Loading workspace...
               </div>
             ) : !report ? (
-              <div className="rounded-lg border border-dashed border-[var(--border-strong)] bg-[var(--surface)] p-12 text-center">
-                <p className="text-sm font-medium text-[var(--text)]">
-                  No report loaded yet
-                </p>
-                <p className="mt-1.5 text-xs text-[var(--text-muted)]">
-                  Upload a resume PDF on the left and run the pipeline to generate your profile analysis, match scores, and interview prep.
-                </p>
+              <div className="flex flex-col gap-5">
+                <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
+                    <div>
+                      <h1 className="text-base font-semibold tracking-tight text-[var(--text)]">
+                        Resume evaluation &amp; role matching
+                      </h1>
+                      <p className="mt-1 max-w-xl text-xs leading-relaxed text-[var(--text-muted)]">
+                        Upload any resume PDF or paste plain text on the left, enter your target role and location, and run the 4-stage pipeline.
+                      </p>
+                    </div>
+                    {health?.has_saved_report && (
+                      <button
+                        type="button"
+                        onClick={handleLoadSavedReport}
+                        className="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] px-3 py-1.5 font-mono text-[11px] font-medium text-[var(--text)] transition hover:border-[var(--border-strong)]"
+                      >
+                        Load saved report
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {[
+                      {
+                        step: "01",
+                        title: "Resume Analysis",
+                        desc: "Extracts verified skills, projects, education, and flags missing links or dates.",
+                      },
+                      {
+                        step: "02",
+                        title: "Weighted Job Match",
+                        desc: "Scores roles deterministically: 50% required skills, 15% preferred, 15% exp, 10% edu, 10% location.",
+                      },
+                      {
+                        step: "03",
+                        title: "Honest Resume Polish",
+                        desc: "Rewrites project bullets with placeholders and lists truthful ATS keywords.",
+                      },
+                      {
+                        step: "04",
+                        title: "Interview Prep",
+                        desc: "Builds project-tied technical & HR questions plus a trackable 7-day plan.",
+                      },
+                    ].map((item) => (
+                      <div
+                        key={item.step}
+                        className="rounded-md border border-[var(--border)] bg-[var(--surface-subtle)] p-4"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[11px] text-[var(--text-faint)]">
+                            {item.step}
+                          </span>
+                          <span className="text-xs font-semibold text-[var(--text)]">
+                            {item.title}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                          {item.desc}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             ) : (
               <div className="flex flex-col gap-5">

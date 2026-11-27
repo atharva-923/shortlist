@@ -303,6 +303,7 @@ def health() -> dict[str, Any]:
         "ok": True,
         "providers": providers,
         "has_api_key": len(providers) > 0,
+        "has_saved_report": REPORT_PATH.is_file(),
         "experience_levels": EXPERIENCE_LEVELS,
         "work_arrangements": WORK_ARRANGEMENTS,
         "stages": STAGE_LABELS,

@@ -13,6 +13,7 @@ export interface HealthResponse {
   ok: boolean;
   providers: ProviderInfo[];
   has_api_key: boolean;
+  has_saved_report?: boolean;
   experience_levels: string[];
   work_arrangements: string[];
   stages: StageInfo[];
