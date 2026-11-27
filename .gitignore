@@ -17,6 +17,7 @@ job_search_report.md
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
 
 # OS / Editor
 .DS_Store
