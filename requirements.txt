@@ -1,0 +1,9 @@
+crewai
+google-genai
+pypdf
+python-dotenv
+groq
+litellm
+fastapi
+uvicorn
+python-multipart

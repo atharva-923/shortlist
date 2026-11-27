@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Embedded Systems Engineer",
+    "company": "Example Robotics Pvt Ltd",
+    "location": "Pune",
+    "work_arrangement": "Hybrid",
+    "experience": "0-2 years",
+    "education": "B.E./B.Tech in Electronics, E&TC or related",
+    "required_skills": ["C", "C++", "Microcontrollers", "UART/I2C/SPI"],
+    "preferred_skills": ["RTOS", "ESP32", "Git"]
+  },
+  {
+    "title": "IoT Developer",
+    "company": "Example IoT Solutions",
+    "location": "Remote",
+    "work_arrangement": "Remote",
+    "experience": "0-2 years",
+    "education": "B.E./B.Tech in any engineering branch",
+    "required_skills": ["Python", "MQTT", "REST APIs"],
+    "preferred_skills": ["Node.js", "AWS IoT", "Docker"]
+  }
+]
