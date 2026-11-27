@@ -42,7 +42,7 @@ STAGE_LABELS = [
     {"key": "interview", "label": "Interview Prep", "agent": "Interview Preparation Coach"},
 ]
 
-app = FastAPI(title="Jobseeker API", version="1.0.0")
+app = FastAPI(title="shortlist API", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
