@@ -193,7 +193,7 @@ export default function App() {
             </button>
             <div className="flex items-center gap-2">
               <span className="font-mono text-sm font-semibold tracking-tight text-[var(--text)]">
-                jobseeker
+                shortlist
               </span>
               {report?.meta.job_role && (
                 <>

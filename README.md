@@ -1,6 +1,6 @@
-# Jobseeker
+# shortlist
 
-Multi-agent resume analyzer, weighted job matcher, resume improvement advisor, and interview preparation assistant built with **CrewAI**, **FastAPI**, and **React**.
+Multi-agent resume analyzer, weighted job matcher, resume improvement advisor, and interview preparation workspace built with **CrewAI**, **FastAPI**, and **React**.
 
 ## Architecture
 
